@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Background and overlay (same as auth.html) -->
+<style>
+  #bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url('{{ url_for("static", filename="background.png") }}');
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+  }
+
+  #overlay {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.18);
+    z-index: -1;
+  }
+
+  .card {
+    width: 420px;
+    border-radius: 18px;
+    padding: 2rem;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    position: absolute;
+    top: 12%;
+    right: 5%;
+    z-index: 10;
+  }
+
+  input.form-control,
+  select.form-select {
+    background: rgba(255,255,255,0.06);
+    border: none;
+    color: #fff;
+  }
+
+  input.form-control::placeholder {
+    color: rgba(255,255,255,0.9);
+  }
+
+  label { font-weight: 600; color: #fff; }
+
+  .alert {
+    background: rgba(255,255,255,0.06);
+    border: none;
+    color: #fff;
+  }
+
+  a.small-link {
+    color: #0dcaf0;
+    text-decoration: none;
+    display: block;
+    margin-top: 10px;
+  }
+  a.small-link:hover { text-decoration: underline; }
+</style>
+
+<div id="bg"></div>
+<div id="overlay"></div>
+
+<!-- Forgot Password Card -->
+<div class="card">
+  <h3>Forgot Password</h3>
+  <p class="text-muted">Verify your account to reset your password</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    <div class="mb-3">
+      <label>Username</label>
+      <input type="text" class="form-control" name="username" placeholder="Your username" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Security Question</label>
+      <select name="question" class="form-select" required>
+        <option value="" disabled selected>Select your security question</option>
+        {% for q in questions %}
+          <option value="{{ q }}">{{ q }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Answer</label>
+      <input type="text" class="form-control" name="answer" placeholder="Your answer" required>
+    </div>
+
+    <button class="btn btn-warning w-100">Verify</button>
+  </form>
+
+  <a class="small-link" href="{{ url_for('auth') }}">← Back to Login</a>
+</div>
+
+{% endblock %}

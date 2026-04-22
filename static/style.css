@@ -1,0 +1,222 @@
+/* ---------------- General ---------------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ---------------- Auth Page ---------------- */
+body.auth-page {
+    background: url('../images/background.png') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 420px;
+    border-radius: 18px;
+    padding: 2rem;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    position: relative;
+    z-index: 10;
+}
+
+.auth-card h3 {
+    margin: 0;
+}
+
+.auth-card .sub {
+    margin-bottom: 15px;
+    opacity: 0.85;
+}
+
+input.form-control,
+select.form-control {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: white;
+}
+
+input.form-control::placeholder {
+    color: rgba(255,255,255,0.85);
+}
+
+.nav-tabs .nav-link {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+}
+
+.nav-tabs .nav-link.active {
+    background: rgba(255,255,255,0.25);
+}
+
+.small-link {
+    color: #0dcaf0;
+    font-size: 14px;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 1rem;
+    background: #1a1a1a;
+    color: #fff;
+}
+
+.sidebar h4 {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #fff;
+    display: block;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.sidebar ul li a.active,
+.sidebar ul li a:hover {
+    background: #0dcaf0;
+    color: #000;
+}
+
+/* ---------------- Main Content ---------------- */
+main.flex-fill {
+    margin-left: 220px;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+.content-section {
+    display: block;
+}
+
+.content-section.d-none {
+    display: none;
+}
+
+h3, h4, h2 {
+    margin-bottom: 1rem;
+}
+
+/* ---------------- Forms ---------------- */
+form input.form-control,
+form select.form-select,
+form button {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    cursor: pointer;
+}
+
+.upload-section {
+    background: rgba(220,220,220,0.1);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+/* ---------------- Activity Table ---------------- */
+.history-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-list th,
+.history-list td {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+.history-list tr:nth-child(even) {
+    background: rgba(0,0,0,0.05);
+}
+
+/* ---------------- Themes ---------------- */
+/* Light */
+body.light {
+    background: #f9f9f9;
+    color: #222;
+}
+
+body.light main.flex-fill {
+    background: #fff;
+}
+
+/* Dark */
+body.dark {
+    background: #121212;
+    color: #eee;
+}
+
+body.dark main.flex-fill {
+    background: #1e1e1e;
+}
+
+/* High Contrast */
+body.high-contrast {
+    background: #000;
+    color: #fff;
+}
+
+body.high-contrast main.flex-fill {
+    background: #000;
+}
+
+body.high-contrast table,
+body.high-contrast th,
+body.high-contrast td {
+    border: 2px solid #fff;
+}
+
+/* Sepia */
+body.sepia {
+    background: #f4ecd8;
+    color: #5b4636;
+}
+
+body.sepia main.flex-fill {
+    background: #fff6e5;
+}
+
+/* ---------------- Responsive ---------------- */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    main.flex-fill {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
